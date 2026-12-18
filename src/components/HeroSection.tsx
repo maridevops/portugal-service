@@ -1,155 +1,80 @@
-import { ArrowDown, Check, Copy, MessageCircle, Phone } from 'lucide-react';
-import {
-  CONTACT,
-  SERVICES,
-  buildWhatsAppUrl,
-  getPriceRangeLabel,
-  type Locale,
-  type SiteCopy,
-} from '../lib/content';
+import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { SITE_IMAGES, type SiteCopy } from '../lib/content';
 
 interface HeroSectionProps {
   copy: SiteCopy;
-  locale: Locale;
-  copied: boolean;
-  onCopyPhone: () => void;
 }
 
-export function HeroSection({ copy, locale, copied, onCopyPhone }: HeroSectionProps) {
-  const priceRange = getPriceRangeLabel(SERVICES);
-  const whatsappHref = buildWhatsAppUrl(locale);
+export function HeroSection({ copy }: HeroSectionProps) {
+  const [imageError, setImageError] = useState(false);
 
   return (
     <section
-      id="inicio"
-      className="mx-auto max-w-6xl px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      id="home"
+      className="border-b border-[var(--border-subtle)] bg-[var(--surface-beige)]"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-        <div className="flex flex-col justify-between lg:col-span-7">
-          <div>
-            <p className="mb-4 text-sm font-medium text-[var(--accent)]">
-              {copy.hero.eyebrow}
-            </p>
-            <h1 className="text-balance text-[clamp(2.6rem,5.4vw,4.5rem)] font-bold leading-[1.05] tracking-[-0.02em] text-[var(--ink)]">
-              {copy.hero.headline}
-            </h1>
-            <p className="mt-6 max-w-[50ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-              {copy.hero.lead}
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <div className="flex flex-col justify-center lg:col-span-6 lg:py-4">
+            <p className="text-sm font-medium tracking-wide text-[var(--emerald)]">
+              {copy.hero.kicker}
             </p>
 
-            <div className="my-8 flex max-w-md items-center" aria-hidden="true">
-              <span className="h-px flex-1 bg-[var(--border)]" />
-              <span className="h-2 w-20 bg-[var(--accent)]" />
-              <span className="h-px flex-1 bg-[var(--border)]" />
+            <h1 className="mt-4 text-balance font-editorial text-[clamp(2.45rem,4.4vw,3.9rem)] font-medium leading-[1.08] tracking-[-0.015em] text-[var(--navy)]">
+              {copy.hero.headline}
+            </h1>
+
+            <p className="mt-6 max-w-[48ch] text-base leading-relaxed text-[var(--navy-muted)] sm:text-lg">
+              {copy.hero.subtitle}
+            </p>
+
+            <div className="my-8 flex items-center gap-3" aria-hidden="true">
+              <span className="h-px w-14 bg-[var(--emerald)]" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[var(--emerald)]" />
+              <span className="h-px w-24 bg-[var(--border-strong)]" />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <a
+                href="#services"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[var(--emerald)] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:bg-[var(--emerald-hover)] sm:text-base"
+              >
+                <span>{copy.hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[var(--navy)]/25 bg-white px-6 py-3 text-sm font-semibold text-[var(--navy)] whitespace-nowrap shrink-0 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-[var(--navy)] sm:text-base"
+              >
+                {copy.hero.secondaryCta}
+              </a>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3.5">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] whitespace-nowrap shrink-0 transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] sm:text-base"
-            >
-              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{copy.hero.primaryCta}</span>
-            </a>
-
-            <a
-              href={CONTACT.phoneHref}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--ink)] whitespace-nowrap shrink-0 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-[var(--accent)] sm:text-base"
-            >
-              <Phone className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-              <span>{copy.hero.secondaryCta}</span>
-            </a>
+          <div className="lg:col-span-6">
+            <div className="relative h-full overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-sand)] aspect-[4/3] lg:aspect-auto lg:min-h-[460px]">
+              {!imageError ? (
+                <img
+                  src={SITE_IMAGES.heroLisbon}
+                  alt={copy.hero.imageAlt}
+                  referrerPolicy="no-referrer"
+                  fetchPriority="high"
+                  decoding="async"
+                  onError={() => setImageError(true)}
+                  className="h-full w-full object-cover object-center"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#EFE8DC] to-[#DCE8E4] p-8 text-center">
+                  <p className="font-editorial text-xl text-[var(--navy)]">
+                    Lisbon · Portugal
+                  </p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
-
-        <aside
-          aria-label={copy.hero.summaryHeading}
-          className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-5"
-        >
-          <div>
-            <p className="font-serif-editorial text-lg font-semibold text-[var(--ink)]">
-              {copy.hero.summaryHeading}
-            </p>
-
-            <dl className="mt-5 divide-y divide-[var(--border)]">
-              <div className="py-3.5 first:pt-0">
-                <dt className="text-xs font-medium text-[var(--muted)]">
-                  {copy.hero.summaryItems.coverageLabel}
-                </dt>
-                <dd className="mt-1 text-base font-medium text-[var(--ink)]">
-                  {copy.hero.summaryItems.coverageValue}
-                </dd>
-              </div>
-
-              <div className="py-3.5">
-                <dt className="text-xs font-medium text-[var(--muted)]">
-                  {copy.hero.summaryItems.scopeLabel}
-                </dt>
-                <dd className="mt-1 text-sm leading-relaxed text-[var(--ink)]">
-                  {copy.hero.summaryItems.scopeValue}
-                </dd>
-              </div>
-
-              <div className="py-3.5">
-                <dt className="text-xs font-medium text-[var(--muted)]">
-                  {copy.hero.summaryItems.pricingLabel}
-                </dt>
-                <dd className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <span className="font-serif-editorial text-2xl font-bold tabular-nums whitespace-nowrap shrink-0 text-[var(--ink)]">
-                    {priceRange}
-                  </span>
-                  <span className="text-xs text-[var(--muted)]">
-                    {copy.hero.summaryItems.pricingDetail}
-                  </span>
-                </dd>
-              </div>
-
-              <div className="pt-3.5">
-                <dt className="text-xs font-medium text-[var(--muted)]">
-                  {copy.hero.summaryItems.directLineLabel}
-                </dt>
-                <dd className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-                  <a
-                    href={CONTACT.phoneHref}
-                    className="font-serif-editorial text-xl font-bold tabular-nums whitespace-nowrap text-[var(--ink)] transition-colors duration-150 hover:text-[var(--accent)]"
-                  >
-                    {CONTACT.phoneDisplay}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={onCopyPhone}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                        <span>{copy.hero.summaryItems.copied}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{copy.hero.summaryItems.copyNumber}</span>
-                      </>
-                    )}
-                  </button>
-                </dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="mt-5 border-t border-[var(--border)] pt-4">
-            <a
-              href="#servicos"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] whitespace-nowrap transition-opacity duration-150 hover:opacity-80"
-            >
-              <span>{copy.hero.summaryItems.viewPrices}</span>
-              <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-        </aside>
       </div>
     </section>
   );

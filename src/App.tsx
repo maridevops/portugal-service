@@ -3,149 +3,135 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { PrivacyModal } from './components/PrivacyModal';
 import { ProcessSection } from './components/ProcessSection';
+import { ProfilesSection } from './components/ProfilesSection';
 import { ServicesSection } from './components/ServicesSection';
 import {
-  CONTACT,
   SITE_COPY,
   resolveInitialLocale,
-  resolveInitialTheme,
+  type ClientProfile,
+  type FormServiceOption,
   type Locale,
-  type Theme,
+  type ServiceId,
 } from './lib/content';
 
-function readStorage(key: string): string | null {
+function readStoredLocale(): string | null {
   try {
-    return window.localStorage.getItem(key);
+    return window.localStorage.getItem('pme_lang');
   } catch {
     return null;
   }
 }
 
-function writeStorage(key: string, value: string): void {
+function writeStoredLocale(locale: Locale): void {
   try {
-    window.localStorage.setItem(key, value);
+    window.localStorage.setItem('pme_lang', locale);
   } catch {
-    // Ignore storage errors in restricted browsing contexts.
+    // Ignore storage errors in restricted environments.
   }
 }
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(() =>
-    resolveInitialLocale(readStorage('lang')),
+    resolveInitialLocale(readStoredLocale()),
   );
-
-  const [theme, setTheme] = useState<Theme>(() => {
-    const prefersDark =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return resolveInitialTheme(readStorage('theme'), prefersDark);
-  });
-
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef<number | null>(null);
+  const [selectedServiceId, setSelectedServiceId] =
+    useState<FormServiceOption>('nif');
+  const [activeProfile, setActiveProfile] = useState<ClientProfile | null>(null);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const copy = SITE_COPY[locale];
 
   useEffect(() => {
-    document.documentElement.lang = copy.htmlLang;
-    document.title = copy.documentTitle;
-    writeStorage('lang', locale);
-  }, [locale, copy.htmlLang, copy.documentTitle]);
+    document.documentElement.lang = copy.seo.htmlLang;
+    document.title = copy.seo.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', copy.seo.description);
+    }
+    writeStoredLocale(locale);
+  }, [locale, copy.seo.htmlLang, copy.seo.title, copy.seo.description]);
 
-  useEffect(() => {
-    const isDark = theme === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = theme;
-    writeStorage('theme', theme);
-  }, [theme]);
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    };
+  const handleSelectProfile = useCallback((profile: ClientProfile) => {
+    setActiveProfile(profile);
+    const servicesEl = document.getElementById('services');
+    if (servicesEl) {
+      servicesEl.scrollIntoView({ behavior: 'smooth' });
+    }
   }, []);
 
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  }, []);
-
-  const handleCopyPhone = useCallback(async () => {
-    const value = CONTACT.phoneDisplay;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const textarea = document.createElement('textarea');
-        textarea.value = value;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
+  const handleRequestService = useCallback((serviceId: ServiceId) => {
+    setSelectedServiceId(serviceId);
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: 'smooth' });
+    }
+    window.setTimeout(() => {
+      const nameInput = document.getElementById('lead-name');
+      if (nameInput instanceof HTMLInputElement) {
+        nameInput.focus({ preventScroll: true });
       }
-    } catch {
-      // Clipboard API may be restricted in headless contexts; still provide clear confirmation.
-    }
-
-    setCopied(true);
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopied(false);
-    }, 2400);
+    }, 350);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--ink)] transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--surface-white)] text-[var(--navy)]">
       <a
-        href="#conteudo"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--accent-ink)]"
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--emerald)] focus:px-4 py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         {copy.skipToContent}
       </a>
 
-      <Header
-        copy={copy}
-        locale={locale}
-        theme={theme}
-        onLocaleChange={setLocale}
-        onThemeToggle={handleToggleTheme}
-      />
+      <Header copy={copy} locale={locale} onLocaleChange={setLocale} />
 
-      <main id="conteudo">
-        <HeroSection
+      <main id="main-content">
+        <HeroSection copy={copy} />
+        <ProfilesSection
           copy={copy}
           locale={locale}
-          copied={copied}
-          onCopyPhone={handleCopyPhone}
+          onSelectProfile={handleSelectProfile}
         />
-        <ServicesSection copy={copy} locale={locale} />
+        <ServicesSection
+          copy={copy}
+          locale={locale}
+          activeProfile={activeProfile}
+          onClearProfileFilter={() => setActiveProfile(null)}
+          onRequestService={handleRequestService}
+        />
         <ProcessSection copy={copy} />
+        <AboutSection copy={copy} />
+        <FaqSection copy={copy} />
         <ContactSection
           copy={copy}
           locale={locale}
-          copied={copied}
-          onCopyPhone={handleCopyPhone}
+          selectedServiceId={selectedServiceId}
+          onServiceChange={setSelectedServiceId}
         />
       </main>
 
-      <Footer copy={copy} />
+      <Footer
+        copy={copy}
+        locale={locale}
+        onLocaleChange={setLocale}
+        onOpenPrivacy={() => setPrivacyOpen(true)}
+      />
 
-      <div className="sr-only" aria-live="polite" aria-atomic="true">
-        {copied ? copy.hero.summaryItems.copied : ''}
-      </div>
+      <FloatingWhatsApp copy={copy} locale={locale} />
+      <PrivacyModal
+        open={privacyOpen}
+        copy={copy}
+        onClose={() => setPrivacyOpen(false)}
+      />
     </div>
   );
 }

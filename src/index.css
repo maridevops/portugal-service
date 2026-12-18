@@ -1,74 +1,48 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
-  --background: #fbf8f2;
-  --surface: #ffffff;
-  --surface-subtle: #f4efe5;
-  --ink: #0f1f3a;
-  --muted: #4a5a73;
-  --border: #d3e1de;
-  --accent: #2f8579;
-  --accent-hover: #256e64;
-  --accent-soft: #e3f0ec;
-  --accent-ink: #ffffff;
-  --navy-panel: #0f1f3a;
-  --navy-border: #22385c;
-  --on-navy: #f4f1ea;
-  --on-navy-muted: #c2cedf;
-}
-
-.dark {
-  color-scheme: dark;
-  --background: #0b1628;
-  --surface: #12233d;
-  --surface-subtle: #0f1d33;
-  --ink: #f1efe8;
-  --muted: #a9b6c8;
-  --border: #26405a;
-  --accent: #5dbdaf;
-  --accent-hover: #74cebf;
-  --accent-soft: #15343a;
-  --accent-ink: #0b1628;
-  --navy-panel: #081120;
-  --navy-border: #1e3552;
-  --on-navy: #f1efe8;
-  --on-navy-muted: #b5c3d6;
+  --surface-white: #ffffff;
+  --surface-beige: #f7f3ec;
+  --surface-sand: #efe8dc;
+  --navy: #0e1f38;
+  --navy-soft: #1d3557;
+  --navy-muted: #526175;
+  --emerald: #0f6d56;
+  --emerald-hover: #0b5744;
+  --emerald-soft: #e6f2ee;
+  --border-subtle: #e5ded2;
+  --border-strong: #d3c9b9;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
-    background-color: var(--background);
-    color: var(--ink);
+    scroll-padding-top: 5.5rem;
+    background-color: var(--surface-white);
+    color: var(--navy);
   }
 
   body {
     margin: 0;
-    background-color: var(--background);
-    color: var(--ink);
+    background-color: var(--surface-white);
+    color: var(--navy);
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  .dark body {
-    letter-spacing: 0.006em;
   }
 
   h1,
   h2,
   h3,
-  .font-serif-editorial {
-    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  .font-editorial {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--emerald);
     outline-offset: 3px;
     border-radius: 6px;
   }

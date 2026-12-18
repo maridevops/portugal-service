@@ -1,40 +1,97 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Serviços Administrativos em Portugal</title>
+    <title>Portugal Made Easy – Administrative Assistance in Portugal</title>
     <meta
       name="description"
-      content="Tratamos do NIF, do NISS, da mudança de morada, da atualização de dados da Segurança Social e do registo de atividade independente em Portugal, com preços fixos e atendimento direto à distância."
-    />
-    <meta property="og:title" content="Serviços Administrativos em Portugal" />
-    <meta
-      property="og:description"
-      content="Tratamos do NIF, do NISS, da mudança de morada e do registo de atividade em Portugal, com preços fixos e acompanhamento à distância."
+      content="Personalized administrative assistance in Portugal for foreigners, expats, and freelancers. Support with NIF, NISS, change of address, Social Security updates, and self-employment registration."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Portugal Made Easy" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pt_PT" />
+    <meta
+      property="og:title"
+      content="Portugal Made Easy – Administrative Assistance in Portugal"
+    />
+    <meta
+      property="og:description"
+      content="Personalized administrative assistance for foreigners, expats, and freelancers navigating Portuguese paperwork with confidence."
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Portugal Made Easy – Administrative Assistance in Portugal"
+    />
+    <meta
+      name="twitter:description"
+      content="Personalized administrative assistance for NIF, NISS, change of address, Social Security updates, and self-employment registration in Portugal."
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Portugal Made Easy",
+        "description": "Independent private administrative assistance in Portugal for foreigners, expats, and freelancers.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Portugal"
+        },
+        "telephone": "+351924440447",
+        "availableLanguage": ["English", "Portuguese"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Administrative Assistance Services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "NIF – Tax Identification Number",
+              "price": "40",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "NISS – Social Security Identification Number",
+              "price": "130",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Change of Address",
+              "price": "40",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Social Security Details Update",
+              "price": "20",
+              "priceCurrency": "EUR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Self-Employment Activity Registration",
+              "price": "40",
+              "priceCurrency": "EUR"
+            }
+          ]
+        }
+      }
+    </script>
     <script>
       (function () {
         try {
-          var storedTheme = localStorage.getItem('theme');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
-          document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-
-          var storedLang = localStorage.getItem('lang');
-          if (storedLang === 'en') {
-            document.documentElement.lang = 'en';
-            document.title = 'Administrative Services in Portugal';
+          var storedLang = localStorage.getItem('pme_lang');
+          if (storedLang === 'pt') {
+            document.documentElement.lang = 'pt-PT';
+            document.title = 'Portugal Made Easy – Apoio Administrativo em Portugal';
           }
         } catch (e) {}
       })();
