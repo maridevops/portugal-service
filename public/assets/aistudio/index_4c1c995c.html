@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Serviços Administrativos em Portugal</title>
+<meta name="claude:search" content="Página de portfólio de um prestador de serviços administrativos em Portugal. Mostra a tabela de preços (NIF, NISS, mudança de morada, atualização de dados da Segurança Social, registo de atividade independente) e botões para contacto por WhatsApp e telefone. Visual em azul-marinho e verde-azulado. Semelhante a uma página de serviços de gestoria ou despachante.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fbf8f2; --surface:#ffffff; --ink:#0f1f3a; --muted:#4a5a73; --line:#cfe0dd;
+  --teal:#2f8579; --teal-soft:#dcece8; --navy:#0f1f3a; --on-navy:#f4f1ea; --btn-ink:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0b1628; --surface:#12233d; --ink:#f1efe8; --muted:#a9b6c8; --line:#27425b;
+    --teal:#5dbdaf; --teal-soft:#16363a; --navy:#0a1424; --on-navy:#f1efe8; --btn-ink:#0b1628;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1628; --surface:#12233d; --ink:#f1efe8; --muted:#a9b6c8; --line:#27425b;
+  --teal:#5dbdaf; --teal-soft:#16363a; --navy:#0a1424; --on-navy:#f1efe8; --btn-ink:#0b1628;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Newsreader",Georgia,"Times New Roman",serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0}
+.brand{font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:1.2rem;text-decoration:none}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:3.5rem 0 3rem}
+.hero h1{font-size:clamp(2.8rem,9vw,6rem);font-weight:700;max-width:12ch}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:46ch;margin:1.5rem 0 2rem}
+.rule{display:flex;align-items:center;margin:0 0 2.2rem;max-width:520px}
+.rule i{flex:1;height:2px;background:var(--line)}
+.rule b{width:84px;height:10px;background:var(--teal)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--teal);transition:transform .15s}
+.btn.primary{background:var(--teal);color:var(--btn-ink)}
+.btn.ghost{color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+
+section{padding:3rem 0}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:.6rem}
+.sub{color:var(--muted);margin:0 0 2rem;max-width:56ch}
+
+.ledger{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.ledger li{display:flex;align-items:baseline;gap:.75rem;padding:1.25rem 1.4rem;border-bottom:1px solid var(--line)}
+.ledger li:last-child{border-bottom:0}
+.ledger .name{font-family:"Newsreader",Georgia,serif;font-size:1.3rem;font-weight:600}
+.ledger .name small{display:block;font:400 .95rem/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--muted);margin-top:.15rem}
+.ledger .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-.35rem);min-width:1rem}
+.ledger .price{font-family:"Newsreader",Georgia,serif;font-size:1.9rem;font-weight:700;white-space:nowrap}
+.note{margin-top:1.25rem;padding:1.25rem 1.4rem;background:var(--teal-soft);border-radius:14px;font-style:italic;font-family:"Newsreader",Georgia,serif;font-size:1.25rem}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--teal);padding-top:1rem}
+.steps li::before{content:counter(s);font-family:"Newsreader",Georgia,serif;font-size:2.4rem;font-weight:700;color:var(--teal);display:block;line-height:1}
+.steps h3{font-size:1.4rem;margin:.5rem 0 .3rem}
+.steps p{margin:0;color:var(--muted)}
+
+.contact{background:var(--navy);color:var(--on-navy);border-radius:22px;padding:3rem 1.5rem;margin:1rem 0 3rem}
+.contact h2{color:var(--on-navy)}
+.contact p{color:var(--on-navy);opacity:.85;max-width:48ch}
+.phone{display:block;font-family:"Newsreader",Georgia,serif;font-size:clamp(2rem,7vw,3.4rem);font-weight:700;text-decoration:none;margin:1.25rem 0 1.5rem}
+.contact .btn.primary{background:#5dbdaf;border-color:#5dbdaf;color:#0b1628}
+.contact .btn.ghost{color:var(--on-navy);border-color:#5dbdaf}
+footer{padding:0 0 2rem;color:var(--muted);font-size:.95rem}
+.lang{display:inline-flex;border:2px solid var(--teal);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{font:600 .95rem "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:transparent;border:0;padding:.4rem .95rem;cursor:pointer}
+.lang button:hover{background:var(--teal-soft)}
+.lang button[aria-pressed="true"]{background:var(--teal);color:var(--btn-ink)}
+@media (max-width:560px){
+  nav{display:none}
+  .ledger li{flex-wrap:wrap}
+  .ledger .dots{display:none}
+  .ledger .price{margin-left:auto}
+  .ledger .name{flex:1 1 60%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#inicio">Serviços Administrativos</a>
+    <nav><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#contacto">Contacto</a></nav>
+    <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="pt" aria-pressed="true">PT</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+  </header>
+
+  <main id="inicio">
+    <div class="hero">
+      <h1>Portugal sem burocracia.</h1>
+      <p class="lead">Tratamos do NIF, do NISS, da mudança de morada e do registo de atividade para que comece a vida em Portugal sem filas nem formulários.</p>
+      <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/351924440447" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn ghost" href="tel:+351924440447">Ligar agora</a>
+      </div>
+    </div>
+
+    <section id="servicos">
+      <h2>Serviços e preços</h2>
+      <p class="sub">Valores fixos por serviço, sem surpresas.</p>
+      <ul class="ledger">
+        <li><span class="name">NIF<small>Número de Identificação Fiscal</small></span><span class="dots"></span><span class="price">€40</span></li>
+        <li><span class="name">NISS<small>Número de Segurança Social</small></span><span class="dots"></span><span class="price">€130</span></li>
+        <li><span class="name">Mudança de morada<small>Atualização da morada nos registos</small></span><span class="dots"></span><span class="price">€40</span></li>
+        <li><span class="name">Atualização de dados da Segurança Social<small>Correção ou alteração dos seus dados</small></span><span class="dots"></span><span class="price">€20</span></li>
+        <li><span class="name">Registo de atividade independente<small>Início de atividade como trabalhador por conta própria</small></span><span class="dots"></span><span class="price">€40</span></li>
+      </ul>
+      <p class="note">Precisa de outro serviço? Diga-me o que precisa e confirmo se consigo ajudar.</p>
+    </section>
+
+    <section id="como">
+      <h2>Como funciona</h2>
+      <p class="sub">Três passos, tudo à distância.</p>
+      <ol class="steps">
+        <li><h3>Envie uma mensagem</h3><p>Diga-nos qual o serviço de que precisa.</p></li>
+        <li><h3>Confirmamos os detalhes</h3><p>Indicamos os documentos necessários e o valor.</p></li>
+        <li><h3>Tratamos do processo</h3><p>Acompanhamos o pedido até à conclusão.</p></li>
+      </ol>
+    </section>
+
+    <section id="contacto" style="padding-bottom:0">
+      <div class="contact">
+        <h2>Vamos começar?</h2>
+        <p>Envie uma mensagem com o serviço que procura e respondemos com os próximos passos.</p>
+        <a class="phone" href="tel:+351924440447">+351 924 440 447</a>
+        <div class="actions">
+          <a class="btn primary" href="https://wa.me/351924440447" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <a class="btn ghost" href="tel:+351924440447">Ligar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serviços Administrativos em Portugal</footer>
+</div>
+<script>
+(function(){
+var EN={
+"Serviços Administrativos":"Administrative Services",
+"Serviços":"Services","Como funciona":"How it works","Contacto":"Contact",
+"Portugal sem burocracia.":"Portugal, minus the red tape.",
+"Tratamos do NIF, do NISS, da mudança de morada e do registo de atividade para que comece a vida em Portugal sem filas nem formulários.":"We handle your NIF, NISS, change of address and activity registration so you can start your life in Portugal without queues or paperwork.",
+"Falar no WhatsApp":"Chat on WhatsApp","Ligar agora":"Call now",
+"Serviços e preços":"Services and prices","Valores fixos por serviço, sem surpresas.":"Fixed price per service, no surprises.",
+"Número de Identificação Fiscal":"Tax Identification Number","Número de Segurança Social":"Social Security Number",
+"Mudança de morada":"Change of address","Atualização da morada nos registos":"Updating your address in official records",
+"Atualização de dados da Segurança Social":"Update Social Security details","Correção ou alteração dos seus dados":"Correcting or changing your details",
+"Registo de atividade independente":"Self-employment activity registration","Início de atividade como trabalhador por conta própria":"Starting activity as a self-employed worker",
+"Precisa de outro serviço? Diga-me o que precisa e confirmo se consigo ajudar.":"Need another service? Let me know what you need, and I’ll confirm whether I can assist.",
+"Três passos, tudo à distância.":"Three steps, all done remotely.",
+"Envie uma mensagem":"Send a message","Diga-nos qual o serviço de que precisa.":"Tell us which service you need.",
+"Confirmamos os detalhes":"We confirm the details","Indicamos os documentos necessários e o valor.":"We list the documents required and the price.",
+"Tratamos do processo":"We handle the process","Acompanhamos o pedido até à conclusão.":"We follow your request through to completion.",
+"Vamos começar?":"Ready to start?","Envie uma mensagem com o serviço que procura e respondemos com os próximos passos.":"Send a message with the service you need and we’ll reply with the next steps.",
+"Abrir WhatsApp":"Open WhatsApp","Ligar":"Call",
+"© Serviços Administrativos em Portugal":"© Administrative Services in Portugal"
+};
+var TITLE={pt:"Serviços Administrativos em Portugal",en:"Administrative Services in Portugal"};
+var nodes=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+while((n=w.nextNode())){var t=n.nodeValue.trim();if(t&&EN[t]){nodes.push({n:n,pt:n.nodeValue,en:n.nodeValue.replace(t,EN[t])});}}
+var btns=document.querySelectorAll(".lang button");
+function set(l){
+  nodes.forEach(function(o){o.n.nodeValue=l==="en"?o.en:o.pt;});
+  document.documentElement.lang=l==="en"?"en":"pt-PT";
+  document.title=TITLE[l];
+  btns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false");});
+  try{localStorage.setItem("lang",l);}catch(e){}
+}
+var cur="pt";
+try{cur=localStorage.getItem("lang")||"pt";}catch(e){}
+if(cur!=="pt"&&cur!=="en")cur="pt";
+btns.forEach(function(b){b.addEventListener("click",function(){cur=b.dataset.l;set(cur);});});
+set(cur);
+})();
+</script>
+</body>
+</html>

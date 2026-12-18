@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Serviços Administrativos em Portugal</title>
+    <meta
+      name="description"
+      content="Tratamos do NIF, do NISS, da mudança de morada, da atualização de dados da Segurança Social e do registo de atividade independente em Portugal, com preços fixos e atendimento direto à distância."
+    />
+    <meta property="og:title" content="Serviços Administrativos em Portugal" />
+    <meta
+      property="og:description"
+      content="Tratamos do NIF, do NISS, da mudança de morada e do registo de atividade em Portugal, com preços fixos e acompanhamento à distância."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem('theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+          var storedLang = localStorage.getItem('lang');
+          if (storedLang === 'en') {
+            document.documentElement.lang = 'en';
+            document.title = 'Administrative Services in Portugal';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

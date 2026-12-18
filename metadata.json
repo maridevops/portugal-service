@@ -1,0 +1,6 @@
+{
+  "name": "Serviços Administrativos em Portugal",
+  "description": "Tratamos do NIF, do NISS, da mudança de morada, da atualização de dados da Segurança Social e do registo de atividade independente em Portugal, com preços fixos e atendimento direto à distância.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
